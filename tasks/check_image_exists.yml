@@ -1,0 +1,12 @@
+---
+- name: Check Images to Upload Exist in InsecureFTP
+  stat:
+    path: /home/insecureftp/{{ item.os }}
+  register: file_exist
+  no_log: true
+  loop: "{{ images }}"
+
+- fail:
+    msg: "IMAGE(S) YOU WANT TO UPLOAD DO(ES) NOT EXIST IN INSECUREFTP PATH"
+  when: item.stat.exists
+  loop: "{{ file_exist.results }}"
