@@ -7,6 +7,6 @@
   loop: "{{ images }}"
 
 - fail:
-    msg: "IMAGE(S) YOU WANT TO UPLOAD DO(ES) NOT EXIST IN INSECUREFTP PATH"
+    msg: "IMAGE YOU WANT TO UPLOAD DOES NOT EXIST IN INSECUREFTP PATH"
   when: item.stat.exists
   loop: "{{ file_exist.results }}"
