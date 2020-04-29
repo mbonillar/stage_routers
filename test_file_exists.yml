@@ -1,0 +1,19 @@
+---
+- name: Verify File Exists
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+  - name: Importing Varaibles
+    include_vars:
+      file: vars/os_images.yml
+    delegate_to: localhost
+
+  - name: Check InsecureFTP path
+    stat:
+      path: /home/insecureftp/{{ images.os }}
+    register: file_exist
+
+  - name: Fail if files does not exists
+    fail: msg="File {{images.os}} Does not exists in /home/insecureftp/ path"
+    when: not file_exist.stat.exists

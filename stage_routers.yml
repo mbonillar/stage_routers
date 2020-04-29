@@ -7,7 +7,7 @@
   tasks:
   - name: Importing variables, OS and MD5 information
     include_vars:
-      file: vars/multiple_images.yml
+      file: vars/os_images.yml
     delegate_to: localhost
 
   - name: Retreive Flash Name from Router

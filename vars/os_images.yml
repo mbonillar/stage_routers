@@ -1,6 +1,6 @@
 ---
 images:
-  - os: isr4300-universalk9.03.16.07b.S.155-3.S7b-ext.SPA.bin,
+  - os: isr4300-universalk9.03.16.07b.S.155-3.S7b-ext.SPA.bin
     os_md5: md5_1
-  - os: isr4400_rommon_167_4r_SPA.pkg,
-      os_md5: md5_2
+  - os: isr4400_rommon_167_4r_SPA.pkg
+    os_md5: md5_2
