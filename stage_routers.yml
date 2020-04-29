@@ -1,0 +1,38 @@
+---
+- name: Uploading OS to Cisco Router
+  hosts: routers 
+  gather_facts: false
+  serial: 2
+
+  tasks:
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/multiple_images.yml
+    delegate_to: localhost
+
+  - name: Retreive Flash Name from Router
+    include: tasks/flash_info_router.yml
+
+  - name: Configure FTP Username and Password
+    include: tasks/ios_configure_ftp.yml
+
+  - name: Upload Image to router
+    include: tasks/os_upload.yml
+    vars:
+      flash_name: "{{ flash_list[0] }}"
+      os_name: "{{ item.os | trim }}"
+      insecureftp: "{{ insecureftp_ip | trim }}"
+    ignore_errors: true
+    loop: "{{ images }}"
+
+  - name: Remove FTP Username and Password Configuration
+    include: tasks/ios_remove_ftp.yml
+
+  - name: Verify MD5 against OS image
+    include: tasks/os_md5_check.yml
+    vars:
+      flash_name: "{{ flash_list[0] }}"
+      os_name: "{{ item.os | trim }}"
+      md5_hash: "{{ item.os_md5 | trim }}"
+    ignore_errors: true
+    loop: "{{ images }}"

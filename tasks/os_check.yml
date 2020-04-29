@@ -1,0 +1,23 @@
+---
+- name: "List Flash Content Looking for {{ os_name }}"
+  ios_command:
+    commands: "dir {{flash_name}}/{{os_name}}"
+  register: dir_content
+  no_log: true
+  ignore_errors: yes
+
+- name: Set Default Value for image_present variable
+  set_fact:
+    image_present: false 
+
+- name: Verify OS is Already Present in Device
+  set_fact:
+    image_present: true
+  when: dir_content.stdout[0] | regex_search(os_name)
+  no_log: True
+  ignore_errors: true
+
+- name: If OS Already Exists in Flash it Will Be Printed Here
+  debug:
+    msg: "The OS: {{ os_name }} already exists in {{ inventory_hostname }}"
+  when: image_present == true

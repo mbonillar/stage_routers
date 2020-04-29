@@ -1,0 +1,25 @@
+---
+- name: "Remove FTP Credentials {{ inventory_hostname }}"
+  ios_config:
+    lines:
+      - 'no ip ftp username'
+      - 'no ip ftp password'
+
+[pmlab-s-bmn04 migboni 14:37:19]~/ansible/stage_router $ cat tasks/os_md5_check.yml 
+---
+- name: "Verify OS md5 after upload to {{flash_name}}"
+  ios_command:
+    commands:
+      - "verify /md5 {{flash_name}}{{ os_name }} {{ md5_hash }}"
+  register: os_md5sum
+  ignore_errors: True
+
+- name: Filter Previous command Output
+  set_fact:
+    os_hash: "{{ os_md5sum.stdout_lines[0][1] }}"
+  ignore_errors: True
+  
+- name: Print Hash verifications results
+  debug:
+    msg: "{{ os_hash }}"
+  ignore_errors: True
