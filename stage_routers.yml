@@ -1,18 +1,25 @@
 ---
-- name: Uploading OS to Cisco Router
+- name: Uploading OS to Cisco Router using InsecureFTP
   hosts: routers 
   gather_facts: false
   serial: 2
 
   tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
   - name: Importing variables, OS and MD5 information
     include_vars:
       file: vars/os_images.yml
     delegate_to: localhost
+    run_once: true
 
   - name: Verify Image to Upload exist in Insecureftp Directory
     include: tasks/check_image_exists.yml
     delegate_to: localhost
+    run_once: true
     
   - name: Retreive Flash Name from Router
     include: tasks/flash_info_router.yml
