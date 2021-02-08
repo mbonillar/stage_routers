@@ -10,6 +10,10 @@
       file: vars/os_images.yml
     delegate_to: localhost
 
+  - name: Verify Image to Upload exist in Insecureftp Directory
+    include: tasks/check_image_exists.yml
+    delegate_to: localhost
+    
   - name: Retreive Flash Name from Router
     include: tasks/flash_info_router.yml
 
@@ -19,9 +23,7 @@
   - name: Upload Image to router
     include: tasks/os_upload.yml
     vars:
-      flash_name: "{{ flash_list[0] }}"
       os_name: "{{ item.os | trim }}"
-      insecureftp: "{{ insecureftp_ip | trim }}"
     ignore_errors: true
     loop: "{{ images }}"
 
