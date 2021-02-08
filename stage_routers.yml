@@ -33,7 +33,6 @@
   - name: Verify MD5 against OS image
     include: tasks/os_md5_check.yml
     vars:
-      flash_name: "{{ flash_list[0] }}"
       os_name: "{{ item.os | trim }}"
       md5_hash: "{{ item.os_md5 | trim }}"
     ignore_errors: true
