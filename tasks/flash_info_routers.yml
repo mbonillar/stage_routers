@@ -1,8 +1,6 @@
 ---
-- name: set default bootflash value
-  set_fact:
-    flash_name: ""
-  
+# this section will query all flash names for ios-xe routers
+# the following section in this playbook queries the ios routers
 - name: Get bootflash Info
   register: bootflash_list
   ios_command:
@@ -13,9 +11,8 @@
   set_fact:
     flash_name: "{{ bootflash_list.stdout[0] | regex_replace('Directory of bootflash:/', 'bootflash:') }}"
 
-- debug:
-    msg: "{{ flash_name }}"
-
+# when router is a non ios-xe the flash name is different and it needs
+# a different command to list the flash name.
 - name: Extract flash info if no bootblash is detected
   block:
     - name: Get flash info 
@@ -28,7 +25,3 @@
       set_fact:
         flash_name: "{{ flash_list.stdout[0] | regex_replace('Directory of flash0:/', 'flash:') }}"
   when: flash_name == ""
-
-- name: Print Flash Name
-  debug:
-    msg: "{{ flash_name }}"
