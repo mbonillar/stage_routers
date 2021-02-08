@@ -8,5 +8,12 @@ images:
   - os: image2_name 
     os_md5: md5_image2
 
+# path to where images are stored, if uploading from insecure ftp path
+# should be /home/insecureftp
+# if uploading using scp path will be home home directory
+# /home/<username>/
 images_path:  '/home/insecureftp/'
-insecureftp_ip: 'BMN_Tun2_IP'
+
+# The bmn_ip will be the Tunnel2 address shown when running
+# ifconfig command from BMN
+bmn_ip: 'BMN_Tun2_IP'
