@@ -7,3 +7,6 @@ images:
   # delete lines bellow
   - os: image2_name 
     os_md5: md5_image2
+
+images_path:  '/home/insecureftp/'
+insecureftp_ip: 'BMN_Tun2_IP'
