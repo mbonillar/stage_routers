@@ -7,6 +7,8 @@ ansible_become: yes
 ansible_become_method: enable
 ansible_become_password: 'rancid_password'
 ansible_command_timeout: 14400
+# insecureftp credentials from cybervault go here
 ftp_user: 'insecureftp'
 ftp_pass: 'insecureftp_password'
+# ansible interpreter location in BMN
 ansible_python_interpreter: '/opt/python-3.7.3/bin/python3'
