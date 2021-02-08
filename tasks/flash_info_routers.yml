@@ -1,0 +1,34 @@
+---
+- name: set default bootflash value
+  set_fact:
+    flash_name: ""
+  
+- name: Get bootflash Info
+  register: bootflash_list
+  ios_command:
+    commands:
+      - "dir all-filesystem | i flash(:|-)"
+
+- name: Extract bootflash Root Name
+  set_fact:
+    flash_name: "{{ bootflash_list.stdout[0] | regex_replace('Directory of bootflash:/', 'bootflash:') }}"
+
+- debug:
+    msg: "{{ flash_name }}"
+
+- name: Extract flash info if no bootblash is detected
+  block:
+    - name: Get flash info 
+      register: flash_list
+      ios_command:
+        commands:
+          - "dir all-filesystem | i flash.(:|-)"
+
+    - name: Extract flash Root Name
+      set_fact:
+        flash_name: "{{ flash_list.stdout[0] | regex_replace('Directory of flash0:/', 'flash:') }}"
+  when: flash_name == ""
+
+- name: Print Flash Name
+  debug:
+    msg: "{{ flash_name }}"
