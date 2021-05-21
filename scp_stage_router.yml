@@ -20,8 +20,14 @@
     tags: 
     - always
 
-- name: Retreive flash root directory name from each switch in the stack
-    include: tasks/flash_info_routers.yml
+  - name: Retreive flash root directory name from each switch in the stack
+      include: tasks/flash_info_routers.yml
 
-- name: Configure scp-server
-    include: tasks/configure_scp_server.yml
+  - name: Configure scp-server
+      include: tasks/configure_scp_server.yml
+
+  - name: "SCP file from BMN to {{ inventory_hostname }}"
+    include: tasks/scp_upload.yml
+
+  - name: Remove scp-server configuration
+    include: tasks/disable_scp_server.yml
