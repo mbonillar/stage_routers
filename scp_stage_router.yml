@@ -20,7 +20,7 @@
     tags: 
     - always
 
-  - name: Retreive flash root directory name from each switch in the stack
+  - name: "Extract flash root directory name from {{ inventory_hostname }}"
       include: tasks/flash_info_routers.yml
 
   - name: Configure scp-server
@@ -31,3 +31,6 @@
 
   - name: Remove scp-server configuration
     include: tasks/disable_scp_server.yml
+
+  - name: Verify MD5 on uploaded image
+    include: tasks/os_md5_check.yml
