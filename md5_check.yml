@@ -1,0 +1,23 @@
+---
+- name: Stage IO-XE routers
+  hosts: routers
+  gather_facts: false
+  serial: 4
+
+  tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
+  - name: Importing variables, OS and MD5 information
+    include_vars:
+      file: vars/os_images.yml
+    delegate_to: localhost
+    run_once: true
+
+  - name: "Extract flash root directory name from {{ inventory_hostname }}"
+    include: tasks/flash_info_routers.yml
+
+  - name: Verify MD5 on uploaded image
+    include: tasks/os_md5_check.yml
