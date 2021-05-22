@@ -30,9 +30,8 @@
   - name: Upload Image to router
     include: tasks/os_upload.yml
     vars:
-      os_name: "{{ item.os | trim }}"
+      os_name: "{{ images.os | trim }}"
     ignore_errors: true
-    loop: "{{ images }}"
 
   - name: Remove FTP Username and Password Configuration
     include: tasks/ios_remove_ftp.yml
@@ -40,7 +39,6 @@
   - name: Verify MD5 against OS image
     include: tasks/os_md5_check.yml
     vars:
-      os_name: "{{ item.os | trim }}"
-      md5_hash: "{{ item.os_md5 | trim }}"
+      os_name: "{{ images.os | trim }}"
+      md5_hash: "{{ images.os_md5 | trim }}"
     ignore_errors: true
-    loop: "{{ images }}"

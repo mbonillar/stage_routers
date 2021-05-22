@@ -1,15 +1,12 @@
 ---
 - name: Check Images to Upload Exist in InsecureFTP
   stat:
-    path: /home/insecureftp/{{ item.os }}
+    path: /home/insecureftp/{{ images.os }}
   register: file_exist
-  loop: "{{ images }}"
   delegate_to: localhost
 
 - fail:
     msg: "IMAGE YOU WANT TO UPLOAD DOES NOT EXIST IN INSECUREFTP PATH"
-  when: not item.stat.exists
+  when: not file_exist.stat.exists
   # omit log to avoid filling screen with unneeded output
-  no_log: True
-  loop: "{{ file_exist.results }}"
   delegate_to: localhost
