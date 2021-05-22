@@ -11,6 +11,8 @@
     shell: unset TMOUT
     delegate_to: localhost
     run_once: true
+    tags:
+    - always
 
   - name: Importing variables, OS and MD5 information
     include_vars:
@@ -22,6 +24,8 @@
 
   - name: "Extract flash root directory name from {{ inventory_hostname }}"
     include: tasks/flash_info_routers.yml
+    tags:
+    - md5_check
 
   - name: Configure scp-server
     include: tasks/configure_scp_server.yml
@@ -34,3 +38,5 @@
 
   - name: Verify MD5 on uploaded image
     include: tasks/os_md5_check.yml
+    tags:
+    - md5_check
