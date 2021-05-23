@@ -23,7 +23,7 @@
     - always
 
   - name: "Extract flash root directory name from {{ inventory_hostname }}"
-    include: tasks/flash_info_routers.yml
+    include: tasks/flash_info_router.yml
     tags:
     - md5_check
 
