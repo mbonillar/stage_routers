@@ -1,11 +1,12 @@
 ---
 # this section will query all flash names for ios-xe routers
 # the following section in this playbook queries the ios routers
+
 - name: Get bootflash Info
-  register: bootflash_list
-  ios_command:
-    commands:
-      - "dir all-filesystem | i flash(:|-)"
+register: bootflash_list
+ios_command:
+  commands:
+    - "dir all-filesystem | i flash(:|-)"
 
 - name: Extract bootflash Root Name
   set_fact:
@@ -21,7 +22,8 @@
         commands:
           - "dir all-filesystem | i flash.(:|-)"
 
-    - name: Extract flash Root Name
-      set_fact:
-        flash_name: "{{ flash_list.stdout[0] | regex_replace('Directory of flash0:/', 'flash:') }}"
+- name: Extract flash Root Name
+  set_fact:
+    flash_name: "{{ flash_list.stdout[0] | regex_replace('Directory of flash0:/', 'flash:') }}"
   when: flash_name == ""
+...
