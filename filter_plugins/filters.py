@@ -59,3 +59,17 @@ class FilterModule(object):
             csv_writer.writerow([ansible_host, free_bootflash_space,
                                  image_name, images_total_size,
                                  upgrade_capable])
+
+    @staticmethod
+    def clean_bootvar(bootvar_info):
+        return_list = list()
+        bootf_patt = re.compile('bootflash:(\S+.bin)')
+        for line in bootvar_info:
+            if "BOOT variable" in line:
+                boot_images = line.split(';')
+        if boot_images:
+            for line in boot_images:
+                if bootf_patt.search(line):
+                    match = bootf_patt.search(line)
+                    return_list.append(match[1])
+            return return_list

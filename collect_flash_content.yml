@@ -1,0 +1,24 @@
+---
+- name: Uploading OS to Cisco Router using InsecureFTP
+  hosts: routers 
+  gather_facts: false
+  serial: 4
+
+  tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
+  - name: "Gather Hardware Info"
+    ios_facts:
+      gather_subset: "min"
+    
+  - name: "Verify Boot Variable"
+    ios_command:
+      commands: "show bootvar"
+    register: boot_var
+
+  - name: "Display Boot Information"
+    debug:
+      msg: "{{ boot_var }}"
