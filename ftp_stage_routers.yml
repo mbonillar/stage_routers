@@ -36,8 +36,6 @@
 
   - name: Upload Image to router
     include: tasks/os_upload.yml
-    vars:
-      os_name: "{{ images.os | trim }}"
     ignore_errors: true
 
   - name: Remove FTP Username and Password Configuration
