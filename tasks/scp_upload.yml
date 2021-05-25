@@ -1,5 +1,9 @@
 ---
-- name: "On: {{ inventory_hostname }} SCP: {{ images.os }} from {{ images_path }}"
-  command: "sshpass -p {{ ansible_password }} scp -c aes128-ctr {{ images_path }}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:{{ansible_net_filesystems[0]}}:/{{ images.os }}"
-  register: scp_output
+- name: "On: {{ inventory_hostname }} SCP: {{ images.os }} from {{images_path}}"
+  expect:
+    command: "scp -c aes128-ctr  {{images_path}}{{ images.os }} {{ ansible_user }}@{{ inventory_hostname }}:{{ ansible_net_filesystems[0] }}/{{ images.os }}"
+    responses:
+      (?i)Password: "{{ ansible_password }}"
+    timeout: 36000
+    echo: yes
 ...
