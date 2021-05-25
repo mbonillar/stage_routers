@@ -20,9 +20,14 @@
     include: tasks/check_image_exists.yml
     delegate_to: localhost
     run_once: true
-    
-  - name: Retreive Flash Name from Router
-    include: tasks/flash_info_router.yml
+  
+  - name: Gather Hardware Information
+    ios_facts:
+      gather_subset: "!config"
+  
+  - name: Display Hardware Information
+    debug:
+      msg: "{{ ansible_net_filesystems[0] }}"
 
   - name: ADD FTP entry in access-list VTYAccess
     ios_config:

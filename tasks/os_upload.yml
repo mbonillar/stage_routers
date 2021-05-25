@@ -1,8 +1,8 @@
 ---
-- name: "Copy from insecure ftp -> {{ os_name }} to {{ flash_name }}"
+- name: "Copy from insecure FTP"
   ios_command:
     commands:
-      - command: "copy ftp://{{ bmn_ip }}/{{ os_name }} {{ flash_name }}{{ os_name }}"
+      - command: "copy ftp://{{ bmn_ip }}/{{ os_name }} {{ ansible_net_filesystems[0] }}{{ os_name }}"
         prompt: 'Destination filename \[{{os_name}}\]\?'
         answer: "\r"
   ignore_errors: true
