@@ -1,0 +1,39 @@
+---
+- name: Uploading OS to Cisco Router using InsecureFTP
+  hosts: routers 
+  gather_facts: false
+  serial: 4
+
+  tasks:
+  - name: Disabling SSH timeout
+    shell: unset TMOUT
+    delegate_to: localhost
+    run_once: true
+
+  - name: "Gather Hardware Info"
+    ios_facts:
+      gather_subset: "min"
+    
+  - name: "Verify Boot Variable"
+    ios_command:
+      commands: "show bootvar"
+    register: bootvar_output
+
+  - name: "Extract Boot Images"
+    set_fact:
+      boot_images: "{{ bootvar_output.stdout_lines[0] | clean_bootvar }}"
+
+  - name: "Gather Flash Information"
+    ios_command:
+      commands: "dir | i .bin"
+    register: flash_content
+
+  - name: "Extract Binary images from Flash"
+    set_fact:
+      to_be_deleted: "{{ flash_content.stdout_lines[0] | select_files_to_delete(boot_images) }}"
+
+  - name: "Show files to be Deleted"
+    ios_command:
+      commands: "delete /force bootflash:/{{ item }}"
+    loop: "{{ to_be_deleted }}"
+    when: to_be_deleted is not False

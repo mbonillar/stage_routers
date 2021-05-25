@@ -43,4 +43,4 @@
   - name: "Show files to be Deleted"
     debug:
        msg: "{{ to_be_deleted }}"
-    when: to_be_deleted is not False
+    when: to_be_deleted != False
