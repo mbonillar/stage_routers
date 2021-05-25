@@ -37,7 +37,4 @@
   
   - name: Verify MD5 against OS image
     include: tasks/os_md5_check.yml
-    vars:
-      os_name: "{{ images.os | trim }}"
-      md5_hash: "{{ images.os_md5 | trim }}"
     ignore_errors: true

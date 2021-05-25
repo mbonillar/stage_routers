@@ -2,7 +2,7 @@
 - name: "Verify OS md5 after upload to {{ ansible_net_filesystems[0] }}"
   ios_command:
     commands:
-      - "verify /md5 {{ansible_net_filesystems[0]}}{{ images.os }} {{ images.os_md5 }}"
+      - "verify /md5 {{ ansible_net_filesystems[0] }}{{ images.os }} {{ images.os_md5 }}"
   register: os_md5sum
   ignore_errors: True
 
