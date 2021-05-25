@@ -24,10 +24,6 @@
   - name: Gather Hardware Information
     ios_facts:
       gather_subset: "!config"
-  
-  - name: Display Hardware Information
-    debug:
-      msg: "{{ ansible_net_filesystems[0] }}"
 
   - name: ADD FTP entry in access-list VTYAccess
     ios_config:
