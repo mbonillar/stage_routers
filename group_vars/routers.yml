@@ -11,4 +11,4 @@ ansible_command_timeout: 14400
 ftp_user: 'insecureftp'
 ftp_pass: 'insecureftp_password'
 # ansible interpreter location in BMN
-ansible_python_interpreter: '/opt/python-3.7.3/bin/python3'
+ansible_python_interpreter: '/opt/bmn/lib/python3_bmn_network_venv/bin/python3'
