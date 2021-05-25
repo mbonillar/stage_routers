@@ -25,12 +25,6 @@
     ios_facts:
       gather_subset: "!config"
 
-  - name: ADD FTP entry in access-list VTYAccess
-    ios_config:
-      parents: ip access-list extended VTYAccess
-      lines:
-        - 1 permit tcp host 10.231.14.18 any eq 21
-
   - name: Configure FTP Username and Password
     include: tasks/ios_configure_ftp.yml
 
@@ -41,12 +35,6 @@
   - name: Remove FTP Username and Password Configuration
     include: tasks/ios_remove_ftp.yml
   
-  - name: REMOVE FTP entry in access-list VTYAccess
-    ios_config:
-      parents: ip access-list extended VTYAccess
-      lines:
-        - no permit tcp host 10.231.14.18 any eq 21
-
   - name: Verify MD5 against OS image
     include: tasks/os_md5_check.yml
     vars:
