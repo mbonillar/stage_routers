@@ -1,5 +1,5 @@
 ---
-- name: Uploading OS to Cisco Router using InsecureFTP
+- name: Delete unused images from bootflash
   hosts: routers 
   gather_facts: false
   serial: 4
@@ -31,9 +31,14 @@
   - name: "Extract Binary images from Flash"
     set_fact:
       to_be_deleted: "{{ flash_content.stdout_lines[0] | select_files_to_delete(boot_images) }}"
-
+  
   - name: "Show files to be Deleted"
+    debug:
+       msg: "{{ to_be_deleted }}"
+    when: to_be_deleted is not false
+
+  - name: "Delete Files from {{ inventory_hostname }}"
     ios_command:
       commands: "delete /force bootflash:/{{ item }}"
-    loop: "{{ to_be_deleted }}"
-    when: to_be_deleted is not False
+    with_items: "{{ to_be_deleted }}"
+    when: to_be_deleted is not false
