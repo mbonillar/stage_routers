@@ -14,6 +14,8 @@ class FilterModule(object):
             'bootflash_free_space': FilterModule.bootflash_free_space,
             'check_capacity': FilterModule.check_capacity,
             'upgrade_report': FilterModule.upgrade_report,
+            'clean_bootvar': FilterModule.clean_bootvar,
+            'select_files_to_delete': FilterModule.select_files_to_delete,
         }
 
     @staticmethod
@@ -73,3 +75,25 @@ class FilterModule(object):
                     match = bootf_patt.search(line)
                     return_list.append(match[1])
             return return_list
+
+    @staticmethod
+    def select_files_to_delete(flash_content, boot_images):
+        to_be_deleted = list()
+        bin_files = list()
+        # extract bin images from flash_content
+        image_patt = re.compile(r'\s+(\S+.bin)')
+        # this will generate clean list of binary files
+        for line in flash_content:
+            if image_patt.search(line):
+                bin_name = image_patt.search(line)[1]
+                bin_files.append(bin_name)
+        # have to compare with boot var images and delete extra binaries
+        for line in bin_files:
+            if line not in boot_images:
+                to_be_deleted.append(line)
+
+        # if all images match boot var information return false
+        # else return the images that can be deleted
+        if len(to_be_deleted) < 1:
+            return False
+        return to_be_deleted
