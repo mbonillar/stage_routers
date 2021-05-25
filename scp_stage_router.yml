@@ -22,10 +22,9 @@
     tags: 
     - always
 
-  - name: "Extract flash root directory name from {{ inventory_hostname }}"
-    include: tasks/flash_info.yml
-    tags:
-    - md5_check
+  - name: Gather Hardware Information
+    ios_facts:
+      gather_subset: "!config"
 
   - name: Configure scp-server
     include: tasks/configure_scp_server.yml
@@ -40,3 +39,4 @@
     include: tasks/os_md5_check.yml
     tags:
     - md5_check
+...
