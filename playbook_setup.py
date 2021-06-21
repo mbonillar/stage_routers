@@ -7,17 +7,16 @@ import sys
 
 
 class ScriptMenu:
-
     user_option = False
 
     @staticmethod
     def main_menu(main_options):
-        print("Setup your Routing Staging Ansible Enviroment")
-        print("====================================")
-        print("What method are you using to stage routers?")
-        print("1) InsecureFTP")
-        print("2) SCP")
-        print("====================================")
+        print("\nSetup your Routing Staging Ansible Enviroment")
+        print("=============================================")
+        print("Which method are you using to stage routers?")
+        print("[1] InsecureFTP")
+        print("[2] SCP")
+        print("=============================================\n")
         user_selection = input("Enter your selection: ")
         if user_selection in main_options:
             return main_options[user_selection]
@@ -48,7 +47,7 @@ class ScriptMenu:
                 user_input = getpass.getpass(message)
             else:
                 user_input = input(message)
-        return user_input
+        return user_input.strip()
 
 
 class BMNAddress:
@@ -82,7 +81,7 @@ class ExtractInterfaces:
         ifconfig = BMNAddress.extract_ifconfig_output()
         for line in ifconfig:
             if BMNAddress.find_match(
-                    BMNAddress.interface_patt, line):
+                BMNAddress.interface_patt, line):
                 intf_id = BMNAddress.find_match(
                     BMNAddress.interface_patt, line)
                 interfaces[intf_id] = ""
@@ -94,17 +93,16 @@ class ExtractInterfaces:
 
 
 class CredsMenu:
-
     important_info = dict()
 
     @staticmethod
     def ask_os_info():
         system('clear')
-        print("\n=====================================")
+        print("\n==========================================================")
         print("I need some more information from you.\n"
               "It's important that you are accurate at entering this info\n"
               "as it will be critical for the successful OS upload.")
-        print("=====================================")
+        print("==========================================================\n")
         message = "Enter OS filename to upload: "
         CredsMenu.important_info['image_name'] = ScriptMenu.ask_user(message)
         message = "Enter MD5 hash of Image to stage: "
@@ -113,11 +111,11 @@ class CredsMenu:
     @staticmethod
     def rancid_creds_info():
         system('clear')
-        print("\n=====================================")
+        print("\n===========================================================")
         print("Please provide the rancid credentials to login\n"
               "to network devices. If these credentials are incorrect\n"
               "Ansible won't be able to login and start the staging process.")
-        print("=====================================")
+        print("===========================================================\n")
         message = "Enter RANCID username: "
         CredsMenu.important_info['rancid_user'] = ScriptMenu.ask_user(message)
         message = "Enter RANCID password: "
@@ -127,11 +125,11 @@ class CredsMenu:
     @staticmethod
     def ftp_password():
         system('clear')
-        print("\n=====================================")
+        print("\n=====================================================")
         print("Enter the insecureftp password, this information\n"
               "is found in CDW's CyberVault and it's vital that\n"
-              "you provide valid credentials to access insecure FTP.")
-        print("=====================================")
+              "you provide valid credentials to access insecure FTP.\n")
+        print("=====================================================\n")
         message = "Enter InsecureFTP password: "
         CredsMenu.important_info['ftp_pass'] = ScriptMenu.ask_user(
             message, True)
@@ -165,7 +163,6 @@ class SCPupload():
 
 
 class ModifyYAML:
-
     file_content = dict()
 
     @staticmethod
@@ -228,6 +225,6 @@ if __name__ == '__main__':
         main()
     except KeyboardInterrupt:
         system("clear")
-        print("===========")
+        print("\n===========")
         print("Good Bye!!!")
-        print("===========")
+        print("===========\n")
