@@ -81,7 +81,7 @@ class ExtractInterfaces:
         ifconfig = BMNAddress.extract_ifconfig_output()
         for line in ifconfig:
             if BMNAddress.find_match(
-                BMNAddress.interface_patt, line):
+                    BMNAddress.interface_patt, line):
                 intf_id = BMNAddress.find_match(
                     BMNAddress.interface_patt, line)
                 interfaces[intf_id] = ""

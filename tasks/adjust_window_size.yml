@@ -1,0 +1,6 @@
+---
+- name: Configuring SSH TCP custom window size
+  ios_config:
+    lines:
+      - "ip ssh window-size 131072"
+      - "ip tcp window-size 131072"

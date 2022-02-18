@@ -1,0 +1,6 @@
+---
+- name: Removing SSH TCP custom window size
+  ios_config:
+    lines:
+      - "no ip ssh window-size 131072"
+      - "no ip tcp window-size 131072"
