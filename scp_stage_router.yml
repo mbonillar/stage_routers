@@ -29,7 +29,7 @@
     - name: If errors in Staging remove config changes made to device
       block:
         - name: Configure custom TCP SSH window size
-          include: tasks/scp_window_size.yml
+          include: tasks/adjust_window_size.yml
 
         - name: Configure scp-server
           include: tasks/configure_scp_server.yml
@@ -47,4 +47,4 @@
           include: tasks/disable_scp_server.yml
 
         - name: Remove custom TCP SSH window size
-          include: tasks/remove_windows_size.yml
+          include: tasks/remove_window_size.yml
